@@ -414,5 +414,23 @@ global state, so you can:
 Built to be a single, opinionated pipeline — not a config-your-own-scanner
 toolkit. If you need something the framework doesn't expose, open the
 relevant module in `core/` rather than reaching for ZAP/Nuclei/Katana
+
+
+
+
+Installcation How to Run:
+-------------------------------
+1- Install GoLang -- https://go.dev/dl/
+
+2. install Katana in  VS code terminal --  go install github.com/projectdiscovery/katana/cmd/katana@latest
+katana -version   # sanity check
+
+3- Install  Nuclei in VS code termional -- go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+nuclei -version
+
+4- Run docker Image --- docker pull zaproxy/zap-stable
+
+After Everything god install Run Below Command in Vs Code:
+--npm run scan -- https://preview.owasp-juice.shop/ 
 directly; the goal is that end users never have to.
 # Sourav-Repo
