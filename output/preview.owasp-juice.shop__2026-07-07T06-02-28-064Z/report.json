@@ -1,0 +1,14 @@
+{
+  "target": "https://preview.owasp-juice.shop/",
+  "scannedAt": "2026-07-07T06:02:28.062Z",
+  "completedAt": "2026-07-07T06:02:36.527Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0,
+    "total": 0
+  },
+  "findings": []
+}

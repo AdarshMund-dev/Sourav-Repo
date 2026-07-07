@@ -1,0 +1,45 @@
+env:
+  contexts:
+    - name: security-framework-context
+      urls:
+        - https://preview.owasp-juice.shop/
+      includePaths:
+        - https://preview.owasp-juice.shop/.*
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+jobs:
+  - type: importUrls
+    parameters:
+      fileName: /zap/wrk/master-endpoints.txt
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+      scanOnlyInScope: true
+  - type: spider
+    parameters:
+      context: security-framework-context
+      url: https://preview.owasp-juice.shop/
+      maxDuration: 10
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: activeScan
+    parameters:
+      context: security-framework-context
+      maxDuration: 30
+      maxRuleDurationInMins: 5
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: zap-report.json
+      reportTitle: Security Framework - ZAP Raw Findings
+      reportDescription: Raw ZAP output, consumed by the result normalizer.
+  - type: report
+    parameters:
+      template: sarif-json
+      reportDir: /zap/wrk
+      reportFile: zap-report.sarif.json
+      reportTitle: Security Framework - ZAP SARIF

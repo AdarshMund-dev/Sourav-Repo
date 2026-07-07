@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "security-framework",
+          "informationUri": "https://github.com/your-org/security-framework",
+          "version": "1.0.0",
+          "rules": []
+        }
+      },
+      "results": []
+    }
+  ]
+}
